@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panaflex Printing — Shop Board, Banner Aur Flex Printing</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#fdf6ec;color:#2b2118;line-height:1.6}
+header{background:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;box-shadow:0 2px 12px #0001;z-index:9}
+.logo{font-size:23px;font-weight:900;color:#c0392b}.logo span{color:#e67e22}nav a{margin-left:16px;color:#333;text-decoration:none;font-weight:700}
+.hero{background:linear-gradient(120deg,#7b1d12,#c0392b 55%,#e67e22);color:#fff;padding:64px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15}.hero p{margin:16px 0;font-size:18px}.hero img{width:100%;height:320px;object-fit:cover;border-radius:18px}
+.btn{background:#e67e22;color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:800;cursor:pointer;display:inline-block;text-decoration:none;margin:4px 4px 4px 0}
+.btn.red{background:#c0392b}.btn.light{background:#fff;color:#c0392b}.btn.green{background:#12936a}
+section{padding:52px 5%}.wrap{max-width:1150px;margin:auto}h2{font-size:32px;color:#c0392b;text-align:center}h3{color:#c0392b}
+.sub{text-align:center;color:#7a6a58;margin:8px 0 28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #0001}.card img{width:100%;height:165px;object-fit:cover}.card div{padding:16px}.card p{color:#6b5d4c;font-size:14px}
+.rate{font-weight:900;color:#c0392b}.sample{display:inline-block;background:#c0392b;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:800;vertical-align:middle}
+.box{background:#fff;border-radius:16px;padding:22px;box-shadow:0 5px 18px #0001}.warn{background:#fff3cd;border:1px solid #e6c85a;border-radius:12px;padding:14px;margin:16px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #e0d2bd;border-radius:9px;margin:6px 0 12px;font-family:inherit}
+label{font-weight:700;font-size:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.result{background:#fdf0e2;border:2px dashed #e67e22;border-radius:14px;padding:20px;text-align:center}.result b{font-size:34px;color:#c0392b;display:block}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.gal img{width:100%;height:180px;object-fit:cover;border-radius:14px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:12px;border-bottom:1px solid #f0e2cc;text-align:left}th{background:#c0392b;color:#fff}
+footer{background:#4a120b;color:#f5d9c8;text-align:center;padding:32px 5%}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}nav{display:none}.hero img{height:230px}}
+</style></head><body>
+<header><div class="logo">Panaflex <span>Printing</span></div><nav><a href="#services">Services</a><a href="#calc">Price Calculator</a><a href="#gallery">Gallery</a><a href="#order">Order</a></nav></header>
+<div class="hero"><div><h1>Panaflex Printing — shop board, banner aur flex printing tez aur saaf</h1><p>Shop ka board ho, shaadi ka banner ya sale ka poster — size batayein, qeemat foran calculate karein aur design bhej dein. Printing saaf, rang pakkay.</p><a class="btn light" href="#calc">Qeemat Calculate Karein</a><a class="btn" href="#order">Order Karein</a></div>
+<img src="https://images.unsplash.com/photo-1562564055-71e051d33c19?auto=format&fit=crop&w=900&q=80" alt="Printing press" onerror="this.src='https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=900&q=80'"></div>
+
+<section id="services"><div class="wrap"><h2>Humari Services</h2><p class="sub">Har service ke saath <span class="sample">SAMPLE</span> rate per square foot diya hai — asal rate order par confirm hoga.</p><div class="grid" id="svcGrid"></div></div></section>
+
+<section id="calc" style="background:#fbeed9"><div class="wrap"><h2>Price Calculator <span class="sample">SAMPLE RATES</span></h2><p class="sub">Width, height aur quantity likhein — total qeemat foran ban jayegi.</p>
+<div class="two"><div class="box"><label>Material / Service</label><select id="mat" onchange="calc()"></select>
+<label>Width (feet)</label><input type="number" id="w" value="10" min="0.5" step="0.5" oninput="calc()">
+<label>Height (feet)</label><input type="number" id="h" value="4" min="0.5" step="0.5" oninput="calc()">
+<label>Quantity (tadaad)</label><input type="number" id="qty" value="1" min="1" oninput="calc()">
+<label>Frame / Fitting</label><select id="fit" onchange="calc()"><option value="0">Sirf printing (no frame)</option><option value="80">Iron frame ke saath (+Rs 80/sq ft SAMPLE)</option><option value="150">Backlit box ke saath (+Rs 150/sq ft SAMPLE)</option></select></div>
+<div><div class="result"><span id="rDetail">—</span><b id="rTotal">Rs 0</b><span class="sample">SAMPLE QEEEMAT</span><p style="font-size:13px;color:#7a6a58;margin-top:8px">Ye andazan (estimate) qeemat hai. Asal qeemat design, material ki quality aur fitting dekh kar confirm hogi.</p></div>
+<div class="box" style="margin-top:16px"><h3>Aam Size Misalein</h3><table style="margin-top:10px"><tr><th>Kaam</th><th>Aam Size</th></tr>
+<tr><td>Shop board</td><td>10 x 3 ft ya 12 x 4 ft</td></tr><tr><td>Sale banner</td><td>6 x 3 ft</td></tr>
+<tr><td>Standee</td><td>2.5 x 6 ft</td></tr><tr><td>Poster</td><td>2 x 3 ft</td></tr></table></div></div></div></div></section>
+<section id="gallery"><div class="wrap"><h2>Gallery — Kaam Ki Jhalak</h2><p class="sub">Board, banner aur printing ke sample kaam.</p><div class="gal" id="galGrid"></div></div></section>
+
+<section style="background:#fbeed9"><div class="wrap"><h2>Design Bhejne Ke Tips</h2><p class="sub">Saaf printing ke liye design sahi tareeqay se bhejein.</p>
+<div class="grid">
+<div class="card"><div><h3>📄 File Format</h3><p>Design PDF, CDR, AI ya high-quality JPG/PNG mein bhejein. PDF sab se behtar hai — rang aur font kharab nahi hota.</p></div></div>
+<div class="card"><div><h3>📐 Size Sahi Likhein</h3><p>Width x Height feet mein saaf likhein, misal 10x4 ft. Galat size par printing dobara karni paregi.</p></div></div>
+<div class="card"><div><h3>🖼 Photo Quality</h3><p>Photo wali printing ke liye bari, saaf photo bhejein. Choti photo baray board par dhundli (blur) ayegi.</p></div></div>
+<div class="card"><div><h3>✍️ Spelling Check</h3><p>Shop ka naam, number aur spelling printing se pehle khud check karein — print ke baad tabdeeli mushkil hoti hai.</p></div></div></div>
+<div class="warn"><b>Note:</b> Design na ho to humari team sample design bana kar pehle aap ko dikhayegi, manzoori ke baad hi printing hogi.</div></div></section>
+
+<section id="order"><div class="wrap"><h2>Order Form</h2><p class="sub">Details likhein — ye sample form hai, data kahin send nahi hota.</p>
+<div class="box" style="max-width:640px;margin:auto"><label>Naam</label><input id="oName" placeholder="Aap ka naam">
+<label>Mobile Number</label><input id="oMob" placeholder="03XX-XXXXXXX">
+<label>Kaam / Service</label><select id="oSvc"></select>
+<label>Size (misal 10x4 ft)</label><input id="oSize" placeholder="10 x 4 ft">
+<label>Design Note</label><textarea id="oNote" rows="3" placeholder="Shop ka naam, rang, kya likhna hai..."></textarea>
+<button class="btn red" onclick="order()">Order Bhejein (Sample)</button>
+<button class="btn green" onclick="waSample()">WhatsApp Par Design Bhejein</button>
+<p id="oMsg" style="color:#12936a;font-weight:700;margin-top:10px"></p></div></div></section>
+<footer><p><b>Panaflex Printing</b> — shop board, banner aur flex printing tez aur saaf.</p><p>Sample website — rates SAMPLE hain, asal qeemat order par confirm hogi.</p></footer>
+<script>
+const svc=[
+["Shop Board",60,"photo-1562564055-71e051d33c19","Dukaan ka bara board — naam door se nazar aye, frame ke saath ya baghair."],
+["Banner",45,"photo-1531058020387-3be344556be6","Sale, shaadi, event ya siyasi banner — eyelet (surakh) ke saath latkane ke liye tayyar."],
+["Vinyl Sticker",90,"photo-1558655146-9f40138edfeb","Sheeshay, gaari ya deewar par chipkane wala sticker, cut shape mein bhi."],
+["Standee",120,"photo-1540575467063-178a50c2df87","Shop ya event ke darwazay par khara honay wala display stand."],
+["Backlit Board",180,"photo-1563986768609-322da13575f3","Raat ko roshni wala board — light box ke saath, door se chamakta hai."],
+["One Way Vision",110,"photo-1449965408869-eaa3f722e40d","Sheeshay par lagne wali film — bahar se design, andar se nazar saaf."],
+["Poster",70,"photo-1561070791-2526d30994b5","Deewar poster, sale aur event ke liye rang-biranga print."],
+["Visiting Card / Flyer",150,"photo-1589041127168-9b1915731dc3","Card aur flyer ki printing — rate size aur tadaad par depend karta hai."]];
+function img(id,w){return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w||700}&q=80`}
+document.getElementById('svcGrid').innerHTML=svc.map(s=>`<div class="card"><img src="${img(s[2])}" onerror="this.src='${img('photo-1562564055-71e051d33c19')}'"><div><h3>${s[0]}</h3><p class="rate">Rs ${s[1]} / sq ft <span class="sample">SAMPLE</span></p><p>${s[3]}</p></div></div>`).join('');
+const matSel=document.getElementById('mat'),oSvc=document.getElementById('oSvc');
+svc.forEach((s,i)=>{matSel.innerHTML+=`<option value="${i}">${s[0]} — Rs ${s[1]}/sq ft (SAMPLE)</option>`;oSvc.innerHTML+=`<option>${s[0]}</option>`});
+document.getElementById('galGrid').innerHTML=svc.slice(0,8).map(s=>`<img src="${img(s[2],600)}" alt="${s[0]}" onerror="this.src='${img('photo-1562564055-71e051d33c19',600)}'">`).join('');
+function calc(){const s=svc[parseInt(matSel.value)||0];const w=parseFloat(document.getElementById('w').value)||0,h=parseFloat(document.getElementById('h').value)||0,q=parseInt(document.getElementById('qty').value)||1,fit=parseInt(document.getElementById('fit').value)||0;
+ const area=w*h,total=Math.round(area*(s[1]+fit)*q);
+ document.getElementById('rDetail').textContent=`${s[0]} — ${w} x ${h} ft = ${area.toFixed(1)} sq ft × Rs ${s[1]+fit} × ${q} piece`;
+ document.getElementById('rTotal').textContent='Rs '+total.toLocaleString();}
+calc();
+function order(){const n=document.getElementById('oName').value.trim();document.getElementById('oMsg').textContent=n?`Shukriya ${n}! Ye SAMPLE form hai — asal shop aap ko call karke size aur qeemat confirm karegi.`:'Pehle apna naam likhein.'}
+function waSample(){alert('Ye SAMPLE website hai — asal WhatsApp number yahan nahi diya gaya. Asal shop apna number yahan lagayegi jahan design bheja ja sakega.')}
+</script></body></html>
